@@ -28,7 +28,6 @@ final class GearScoreDisplay {
     private static final int TAB_HEIGHT = SPRITE_HEIGHT - HIDDEN_BOTTOM - CUT_ROWS;
     // Below the sprite's 2 transparent rows and its bevel; the value sits clear of the right bevel.
     private static final int ICON_SIZE = 16, ICON_X = 5, ICON_Y = 6, FACE_TOP = 5, GAP = 3, RIGHT_PADDING = 6;
-    private static final int HOVER = 0x30FFFFFF;
     // The value hovered this frame, handed from the tab pass to the tooltip pass; null when not hovered.
     private static String hoveredValue;
     private GearScoreDisplay() {}
@@ -57,10 +56,9 @@ final class GearScoreDisplay {
         int top = screen.getGuiTop() - TAB_HEIGHT;
         var context = event.getGuiGraphics();
         drawTab(context, left, top, width);
+        // Hovering only shows the tooltip: the tab is a readout, not a button, so it is not highlighted.
         boolean hovered = event.getMouseX() >= left && event.getMouseX() < right
                 && event.getMouseY() >= top + FACE_TOP - 3 && event.getMouseY() < screen.getGuiTop();
-        // Inside the bevels only, so the outline and corners stay crisp.
-        if (hovered) context.fill(left + 3, top + FACE_TOP, right - 3, screen.getGuiTop(), HOVER);
         int iconX = left + ICON_X, iconY = top + ICON_Y;
         context.drawGuiTexture(ICON, iconX, iconY, ICON_SIZE, ICON_SIZE);
         // White with shadow, like text on vanilla buttons; vertically centred on the icon.
