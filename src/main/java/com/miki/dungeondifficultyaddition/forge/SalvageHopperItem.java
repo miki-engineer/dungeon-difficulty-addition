@@ -17,9 +17,5 @@ final class SalvageHopperItem extends BlockItem {
     @Override public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
         ForgeTooltips.addWrapped(tooltip, Text.translatable("salvage.dungeon_difficulty_addition.salvage_hopper")
                 .formatted(Formatting.GRAY));
-        if (ForgeTooltips.showDetails()) {
-            ForgeTooltips.addWrapped(tooltip, Text.translatable("salvage.dungeon_difficulty_addition.salvage_hopper_hint")
-                    .formatted(Formatting.GRAY));
-        } else ForgeTooltips.addHint(tooltip);
     }
 }
