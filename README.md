@@ -150,7 +150,7 @@ Upgrades advance exactly one level: level 3 equipment needs a level 4 gem.
 Each upgrade consumes one gem and, by default, 5 XP levels. Fixed-level equipment upgrades
 from its fixed level, and the upgraded level is kept even though the fixed rule still matches.
 Sneak-right-click with an empty hand to retrieve placed equipment before salvaging finishes.
-A **Salvage Hopper** (crafted from a hopper and an iron ingot) on top of the anvil places leveled
+A **Salvage Hopper** (crafted like a hopper, with a trapped chest instead of a chest) on top of the anvil places leveled
 equipment for you, one item at a time: the next item waits until the current one is salvaged or
 retrieved. It only holds leveled equipment, so it pulls just the gear from a chest above and picks
 up gear thrown on top, leaving everything else behind. Ordinary hoppers do not feed anvils.

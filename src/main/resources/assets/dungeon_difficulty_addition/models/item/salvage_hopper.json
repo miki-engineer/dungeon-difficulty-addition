@@ -1,3 +1,6 @@
 {
-  "parent": "dungeon_difficulty_addition:block/salvage_hopper"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dungeon_difficulty_addition:item/salvage_hopper"
+  }
 }

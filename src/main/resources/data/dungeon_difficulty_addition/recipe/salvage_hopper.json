@@ -1,10 +1,15 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "redstone",
-  "ingredients": [
-    { "item": "minecraft:hopper" },
-    { "item": "minecraft:iron_ingot" }
+  "pattern": [
+    "I I",
+    "ICI",
+    " I "
   ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "C": { "item": "minecraft:trapped_chest" }
+  },
   "result": {
     "id": "dungeon_difficulty_addition:salvage_hopper",
     "count": 1
