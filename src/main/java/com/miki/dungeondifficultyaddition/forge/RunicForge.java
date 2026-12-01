@@ -51,6 +51,7 @@ public final class RunicForge {
         ENTITIES.register(bus);
         RECIPES.register(bus);
         bus.addListener(RunicForge::creativeItems);
+        bus.addListener(AnvilHopperInput::register);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, AnvilSalvageEvents::useBlock);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, AnvilSalvageEvents::hitBlock);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, AnvilSalvageEvents::hitEntity);

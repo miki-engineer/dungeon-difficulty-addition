@@ -13,7 +13,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 public final class AnvilSalvageEvents {
     private AnvilSalvageEvents() {}
-    private static AnvilSalvageEntity find(World world, BlockPos pos) {
+    static AnvilSalvageEntity find(World world, BlockPos pos) {
         return world.getEntitiesByClass(AnvilSalvageEntity.class, new Box(pos).expand(0, 1, 0),
                 e -> !e.isRemoved() && e.getBlockPos().down().equals(pos)).stream().findFirst().orElse(null);
     }
