@@ -1,6 +1,8 @@
 package com.miki.dungeondifficultyaddition.forge;
 
 import net.dungeon_difficulty.logic.ItemScaling;
+import net.minecraft.block.AnvilBlock;
+import net.minecraft.item.ItemStack;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
@@ -40,9 +42,24 @@ public final class AnvilSalvageEvents {
             player.sendMessage(Text.translatable("salvage.dungeon_difficulty_addition.occupied"), true);
             return;
         }
+        if (spawn(world, pos, held, kind, player.getYaw())) held.decrement(1);
+    }
+    /**
+     * Places one item of {@code stack} on a free anvil, facing the way the anvil's placer faced.
+     * The caller removes the item from its own inventory when this returns true.
+     */
+    static boolean place(World world, BlockPos anvil, ItemStack stack) {
+        if (world.isClient || stack.isEmpty() || !SalvageConfig.get().enabled) return false;
+        var state = world.getBlockState(anvil);
+        var kind = SalvageEquipment.kind(stack);
+        if (kind == null || !state.isIn(BlockTags.ANVIL) || find(world, anvil) != null) return false;
+        var yaw = state.contains(AnvilBlock.FACING) ? state.get(AnvilBlock.FACING).rotateYCounterclockwise().asRotation() : 0F;
+        return spawn(world, anvil, stack, kind, yaw);
+    }
+    private static boolean spawn(World world, BlockPos anvil, ItemStack stack, GemKind kind, float yaw) {
         var display = new AnvilSalvageEntity(RunicForge.PLACED_ITEM.get(), world);
-        display.initialize(pos, held, kind, ItemScaling.getScaleFactor(held), player.getYaw());
-        if (world.spawnEntity(display)) held.decrement(1);
+        display.initialize(anvil, stack, kind, ItemScaling.getScaleFactor(stack), yaw);
+        return world.spawnEntity(display);
     }
     public static void hitBlock(PlayerInteractEvent.LeftClickBlock event) {
         var player = event.getEntity();

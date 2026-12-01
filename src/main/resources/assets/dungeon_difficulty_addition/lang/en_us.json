@@ -45,5 +45,8 @@
   "salvage.dungeon_difficulty_addition.progress": "Salvaging: %s/3",
   "salvage.dungeon_difficulty_addition.complete": "Salvaged! Fragment dropped.",
   "gui.dungeon_difficulty_addition.gear_score.title": "Gear Score %s",
-  "gui.dungeon_difficulty_addition.gear_score.hint": "Average level of your armor and weapon"
+  "gui.dungeon_difficulty_addition.gear_score.hint": "Average level of your armor and weapon",
+  "block.dungeon_difficulty_addition.salvage_hopper": "Salvage Hopper",
+  "salvage.dungeon_difficulty_addition.salvage_hopper": "Feeds leveled equipment onto the anvil below",
+  "salvage.dungeon_difficulty_addition.salvage_hopper_hint": "Place it on top of an anvil. It places one item at a time and the next follows once that one is salvaged or taken back. It only holds leveled equipment: from a chest above it pulls just the gear and leaves everything else."
 }

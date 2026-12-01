@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    { "item": "minecraft:hopper" },
+    { "item": "minecraft:iron_ingot" }
+  ],
+  "result": {
+    "id": "dungeon_difficulty_addition:salvage_hopper",
+    "count": 1
+  }
+}
