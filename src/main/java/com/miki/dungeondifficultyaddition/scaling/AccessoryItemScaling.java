@@ -25,7 +25,7 @@ public final class AccessoryItemScaling {
     private AccessoryItemScaling() {
     }
 
-    /** In settings.json's jewelry_mods or relic_items, worn in a Curios or Accessories slot, and that family's switch on. */
+    /** In settings.json's accessories, a Curios or Accessories item, and its family's switch on (relics: the trinket slot). */
     public static boolean isSupportedAccessory(ItemStack stack, AccessoryScalingConfig config) {
         return (config.scale_jewelry && AccessoryFamilies.jewelry(stack))
                 || (config.scale_relics && AccessoryFamilies.relic(stack));

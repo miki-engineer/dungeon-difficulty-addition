@@ -1,6 +1,5 @@
 package com.miki.dungeondifficultyaddition.compat;
 
-import com.miki.dungeondifficultyaddition.config.AccessoryEntries;
 import com.miki.dungeondifficultyaddition.config.AccessoryScalingConfig;
 import com.miki.dungeondifficultyaddition.scaling.ItemTraits;
 import net.minecraft.item.Item;
@@ -13,60 +12,49 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Which items are jewellery and which are relics: settings.json's {@code jewelry_mods} and {@code relic_items}.
- * Only wearable accessories match (Curios or Accessories items), so a listed mod's weapons, armour, materials and
- * slot-tag-only items such as a feather never do. Membership holds whether or not a family's scale switch is on.
+ * Which items are accessories (settings.json's {@code accessories}) and which of them are relics. Only wearable items
+ * match (Curios or Accessories items), so a listed mod's weapons, armour, materials and slot-tag-only items such as a
+ * feather never do. A relic is a listed accessory in Spell Engine's trinket slot tag, as every Relics RPG and More
+ * Relics item is; rings, necklaces and the rest are jewellery. Membership holds whether or not a scale switch is on.
  */
 public final class AccessoryFamilies {
+    /** Spell Engine's trinket slot: relics, as opposed to its spell rings and necklaces. */
+    public static final String SPELL_TRINKETS = "spell_engine:spell_trinket";
     private static final Map<String, TagKey<Item>> TAGS = new ConcurrentHashMap<>();
 
     private AccessoryFamilies() {}
 
-    public static boolean jewelry(ItemStack stack) {
-        return matches(AccessoryScalingConfig.get().jewelryEntries(), stack);
-    }
-
-    public static boolean relic(ItemStack stack) {
-        return matches(AccessoryScalingConfig.get().relicEntries(), stack);
-    }
-
     public static boolean accessory(ItemStack stack) {
-        return jewelry(stack) || relic(stack);
+        if (stack == null || stack.isEmpty()) {
+            return false;
+        }
+        var traits = ItemTraits.of(stack);
+        return traits.wearable() && AccessoryScalingConfig.get().accessoryEntries()
+                .matches(traits.namespace(), traits.id(), tag -> stack.isIn(tag(tag)));
+    }
+
+    /** A listed accessory worn in the trinket slot: its stats scale and the spells it holds grow. */
+    public static boolean relic(ItemStack stack) {
+        return accessory(stack) && stack.isIn(tag(SPELL_TRINKETS));
+    }
+
+    /** A listed accessory that is not a relic: its stats scale. */
+    public static boolean jewelry(ItemStack stack) {
+        return accessory(stack) && !stack.isIn(tag(SPELL_TRINKETS));
     }
 
     /**
-     * Whether a spell in this relic's container grows with it. A relic listed by item or tag grows every spell it
-     * holds; one listed by its mod grows the spells of the listed relic mods, as before 2.5.
+     * A status effect a relic's spell applies grows when it is the relic's own mod's or a listed mod's (so a More Relics
+     * relic still grows the Relics RPG effects it applies).
      */
-    public static boolean relicSpell(ItemStack relic, String spellNamespace) {
-        var entries = AccessoryScalingConfig.get().relicEntries();
-        return entries.namesMod(spellNamespace)
-                || entries.matchesByItem(ItemTraits.of(relic).id(), tag -> relic.isIn(tag(tag)));
-    }
-
-    /** False when no relic can grow this spell, so casting skips the search for the relic that holds it. */
-    public static boolean mayBeRelicSpell(String spellNamespace) {
-        var entries = AccessoryScalingConfig.get().relicEntries();
-        return entries.hasItemEntries() || entries.namesMod(spellNamespace);
-    }
-
-    /** A status effect a relic's spell applies grows when it belongs to a listed relic mod or to the relic's own mod. */
     public static boolean relicEffect(String effectNamespace, String relicNamespace) {
-        return AccessoryScalingConfig.get().relicEntries().namesMod(effectNamespace)
+        return AccessoryScalingConfig.get().accessoryEntries().namesMod(effectNamespace)
                 || (relicNamespace != null && relicNamespace.equals(effectNamespace));
     }
 
     /** Crafting gems that share the jewellery namespace but are not worn. */
     public static boolean material(String id) {
         return "additional_rpg_jewelry:aquamarine".equals(id) || "additional_rpg_jewelry:malachite".equals(id);
-    }
-
-    private static boolean matches(AccessoryEntries entries, ItemStack stack) {
-        if (stack == null || stack.isEmpty()) {
-            return false;
-        }
-        var traits = ItemTraits.of(stack);
-        return traits.wearable() && entries.matches(traits.namespace(), traits.id(), tag -> stack.isIn(tag(tag)));
     }
 
     private static TagKey<Item> tag(String id) {

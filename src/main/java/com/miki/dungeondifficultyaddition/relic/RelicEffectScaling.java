@@ -130,14 +130,14 @@ public final class RelicEffectScaling {
         var spellId = spellEntry.getKey()
                 .map(key -> key.getValue())
                 .orElse(null);
-        if (spellId == null || !AccessoryFamilies.mayBeRelicSpell(spellId.getNamespace())) {
+        if (spellId == null) {
             return Scope.NONE;
         }
 
         // Spell Engine merges one spell granted by several items, so no single item casts it.
         // Use the best equipped copy: the first source depended on slot order and could leave
         // damage at level 1 while the tooltip of a level 10 copy showed scaled values.
-        // Only relics count, and only for spells they grow, so a class weapon's spells never do.
+        // Only relics count (worn in the trinket slot), so a class weapon's or spell book's spells never grow.
         var spellIdText = spellId.toString();
         var best = Scope.NONE;
         for (var source : SpellContainerSource.getSpellsOf(player).sources()) {
@@ -147,7 +147,7 @@ public final class RelicEffectScaling {
             }
             var stack = source.itemStack();
             var level = scaledRelicLevel(stack);
-            if (level > best.level() && AccessoryFamilies.relicSpell(stack, spellId.getNamespace())) {
+            if (level > best.level()) {
                 best = new Scope(level, ItemTraits.of(stack).namespace());
             }
         }

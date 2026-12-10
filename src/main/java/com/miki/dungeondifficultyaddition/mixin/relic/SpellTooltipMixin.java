@@ -172,7 +172,7 @@ public abstract class SpellTooltipMixin {
         var spellRegistry = SpellRegistry.from(world);
         for (var spellIdString : container.spell_ids()) {
             var spellId = Identifier.tryParse(spellIdString);
-            if (spellId == null || !AccessoryFamilies.relicSpell(stack, spellId.getNamespace())) {
+            if (spellId == null) {
                 continue;
             }
             var spell = spellRegistry.get(spellId);

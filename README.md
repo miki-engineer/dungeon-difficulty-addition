@@ -6,7 +6,7 @@ A NeoForge mod for Minecraft 1.21.1 that expands
 ## What It Does
 
 - Scales jewellery and relics with the local dungeon level: Jewelry and Relics by default,
-  and any other mod's worn accessories you list.
+  and any other mod's worn accessories you list. Relics are found by themselves.
 - Scales damage, healing, duration, cooldown, proc chance, range, and radius.
 - Shows the scaled values directly in item tooltips.
 - Supports fixed levels for boss drops, crafted items, and other modded equipment.
@@ -90,14 +90,13 @@ The following is the content of that section, not the whole settings file:
   // Gives unlevelled equipment level 1 and makes level 1 base stats for equipment
   // and mobs (bonuses from level 2). Requires enabled = true.
   "minimum_equipment_level_enabled": true,
-  // Scales the items in jewelry_mods.
+  // Scales the listed accessories that are not relics.
   "scale_jewelry": true,
-  // Scales the items in relic_items, and the spells they hold.
+  // Scales the listed relics (worn in Spell Engine's trinket slot), and the spells they hold.
   "scale_relics": true,
-  // Accessories that scale like jewellery: mod ids, item ids or #item tags.
-  "jewelry_mods": ["jewelry", "additional_rpg_jewelry", "realmboundcore", "mikis_adornment"],
-  // Relics: their stats scale like jewellery, and their spells grow too.
-  "relic_items": ["relics_rpgs", "more_relics"],
+  // Accessories that scale: mod ids, item ids or #item tags.
+  "accessories": ["jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics",
+    "realmboundcore", "mikis_adornment"],
   // Prevents duplicate accessory stat lines.
   "merge_accessory_modifiers": true,
   // Shows scaled values in tooltips.
@@ -119,26 +118,25 @@ With `value: 0.1`, an item gains roughly 10% of its base value per level above 1
 For example, a 20% effect at level 4 becomes 26% before randomness.
 Cooldowns scale inversely, so higher levels reduce them instead.
 
-`scale_jewelry` and `scale_relics` turn everything for their items on or off
-together: worn stats, spell effects, cooldowns and tooltips.
+`accessories` takes three kinds of entry: a mod id (`"jewelry"`), an item id
+(`"stormcaller:storm_orb"`) or an item tag (`"#c:rings"`). Only Curios or Accessories
+items ever match (not items put in a slot by a slot tag alone), so listing a mod never
+scales its weapons, armour or materials; Dungeon Difficulty scales weapons and armour
+itself.
 
-`jewelry_mods` and `relic_items` take three kinds of entry: a mod id (`"jewelry"`),
-an item id (`"stormcaller:storm_orb"`) or an item tag (`"#c:rings"`). Only Curios or
-Accessories items ever match (not items put in a slot by a slot tag alone), so listing
-a mod never scales its weapons, armour or materials; Dungeon Difficulty scales weapons
-and armour itself.
+A listed item is a relic when it is in Spell Engine's trinket tag
+(`#spell_engine:spell_trinket`); every other listed item scales like jewellery.
+`scale_jewelry` and `scale_relics` turn everything for their items on or off together:
+worn stats, spell effects, cooldowns and tooltips.
 
-A relic listed by item id or tag grows the spells in its own spell container, and
-the status effects of its own mod that those spells apply. A relic mod listed by its
-id also grows that mod's spells and effects wherever one of its relics casts them.
-List a class mod's relics one by one, so its class spells and weapons do not grow:
+A relic grows the spells in its own spell container, and the status effects of its own
+mod that those spells apply; the status effects of a mod listed by its id grow too. A
+spell held by a class weapon or a spell book never grows, so a mod with both relics and
+rings is listed once:
 
 ```json
-"jewelry_mods": ["jewelry", "additional_rpg_jewelry", "realmboundcore", "mikis_adornment",
-  "stormcaller", "blightcaller"],
-"relic_items": ["relics_rpgs", "more_relics",
-  "stormcaller:static_lodestone", "stormcaller:storm_orb", "stormcaller:caged_ball_lightning",
-  "blightcaller:grave_candle", "blightcaller:blight_orb", "blightcaller:wailing_skull"]
+"accessories": ["jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics",
+  "realmboundcore", "mikis_adornment", "stormcaller", "blightcaller"]
 ```
 
 ## Anvil Settings

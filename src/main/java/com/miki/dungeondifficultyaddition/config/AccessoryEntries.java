@@ -9,14 +9,14 @@ import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
 /**
- * One of settings.json's accessory lists ({@code jewelry_mods}, {@code relic_items}). Each entry is a mod id
- * ({@code "jewelry"}), an item id ({@code "stormcaller:storm_orb"}) or an item tag ({@code "#c:rings"}).
- * Independent of game registries, so it is checked when settings load and tested without Minecraft.
+ * settings.json's {@code accessories} list. Each entry is a mod id ({@code "jewelry"}), an item id
+ * ({@code "stormcaller:storm_orb"}) or an item tag ({@code "#c:rings"}). Independent of game registries, so it is
+ * checked when settings load and tested without Minecraft.
  */
 public final class AccessoryEntries {
-    /** RPG Series jewellery, and Realmbound's own accessories (Core, Miki's Adornment). */
-    public static final List<String> DEFAULT_JEWELRY = List.of("jewelry", "additional_rpg_jewelry", "realmboundcore", "mikis_adornment");
-    public static final List<String> DEFAULT_RELICS = List.of("relics_rpgs", "more_relics");
+    /** RPG Series jewellery and relics, and Realmbound's own accessories (Core, Miki's Adornment). */
+    public static final List<String> DEFAULTS = List.of("jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics",
+            "realmboundcore", "mikis_adornment");
     private static final Pattern MOD_ID = Pattern.compile("[a-z0-9_.-]+");
     private static final Pattern RESOURCE_ID = Pattern.compile("[a-z0-9_.-]+:[a-z0-9_./-]+");
     private static final AccessoryEntries NONE = new AccessoryEntries(Set.of(), Set.of(), List.of());
@@ -59,18 +59,9 @@ public final class AccessoryEntries {
         return namespace != null && mods.contains(namespace);
     }
 
-    public boolean hasItemEntries() {
-        return !items.isEmpty() || !tags.isEmpty();
-    }
-
     /** By mod, item or tag; {@code inTag} answers whether the item is in the tag with that id. */
     public boolean matches(String namespace, String itemId, Predicate<String> inTag) {
-        return namesMod(namespace) || matchesByItem(itemId, inTag);
-    }
-
-    /** By item id or tag only, the entries that name relics one by one. */
-    public boolean matchesByItem(String itemId, Predicate<String> inTag) {
-        if (items.contains(itemId)) {
+        if (namesMod(namespace) || items.contains(itemId)) {
             return true;
         }
         for (var tag : tags) {

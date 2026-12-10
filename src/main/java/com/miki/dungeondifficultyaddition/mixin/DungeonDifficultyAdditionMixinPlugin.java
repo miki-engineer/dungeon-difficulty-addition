@@ -35,7 +35,7 @@ public final class DungeonDifficultyAdditionMixinPlugin implements IMixinConfigP
         };
     }
 
-    // Relics may come from any mod listed in relic_items, so Spell Engine alone decides.
+    // Relics are found through Spell Engine's trinket tag, from any mod in accessories, so Spell Engine alone decides.
     private static boolean hasRelicSpellSupport() {
         return isLoaded(DungeonDifficultyAddition.SPELL_ENGINE_MOD_ID);
     }
