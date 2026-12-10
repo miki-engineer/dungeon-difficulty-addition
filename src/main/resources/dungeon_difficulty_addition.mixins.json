@@ -41,7 +41,8 @@
     "client.HandledScreenCursorMixin",
     "client.EmiRecipeSlotMixin",
     "client.JeiRecipeSlotMixin",
-    "relic.SpellTooltipMixin"
+    "relic.SpellTooltipMixin",
+    "relic.StatusEffectAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

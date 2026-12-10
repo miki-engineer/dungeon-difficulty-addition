@@ -11,14 +11,16 @@ import static org.junit.jupiter.api.Assertions.*;
 class AccessoryEntriesTest {
     private static final Predicate<String> NO_TAGS = tag -> false;
 
-    @Test void defaultsCoverTheJewelryAndRelicModsAndThePacksAccessories() {
+    @Test void defaultsAreTheRpgJewelryAndRelicMods() {
         var entries = AccessoryEntries.parse("accessories", AccessoryEntries.DEFAULTS);
-        for (var mod : List.of("jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics",
-                "realmboundcore", "mikis_adornment")) {
+        for (var mod : List.of("jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics")) {
             assertTrue(entries.matches(mod, mod + ":any_item", NO_TAGS), mod);
             assertTrue(entries.namesMod(mod), mod);
         }
         assertFalse(entries.matches("minecraft", "minecraft:diamond", NO_TAGS));
+        // Other mods' accessories scale only once listed.
+        for (var mod : List.of("realmboundcore", "mikis_adornment", "stormcaller"))
+            assertFalse(entries.matches(mod, mod + ":any_item", NO_TAGS), mod);
         // An unrelated mod named "relics" is not one of them.
         assertFalse(entries.namesMod("relics"));
     }

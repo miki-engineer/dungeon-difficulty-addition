@@ -217,9 +217,14 @@ public abstract class SpellTooltipMixin {
         if (effect == null) {
             return;
         }
+        // Only the effect's own modifiers grow when it lands (StatusEffectMixin). A bonus an effect adds in its own
+        // code, such as Blightcaller's curses, keeps its base value, so its numbers are left as they are.
+        var ownModifiers = ((StatusEffectAccessor) effect).dungeonDifficultyAddition$attributeModifiers();
         // Description tokens may name any amplifier up to the spell's own.
         for (int tier = 0; tier <= Math.max(0, amplifier); tier++) {
-            effect.forEachAttributeModifier(tier, (attribute, modifier) -> {
+            int effectTier = tier;
+            ownModifiers.forEach((attribute, creator) -> {
+                var modifier = creator.createAttributeModifier(effectTier);
                 var attributeId = attribute.getKey().map(key -> key.getValue().toString()).orElse("");
                 var scaled = RelicEffectScaling.scaledValue(attributeId, modifier.value(), level);
                 var originalText = TooltipTokens.bonus((float) modifier.value(), modifier.operation());

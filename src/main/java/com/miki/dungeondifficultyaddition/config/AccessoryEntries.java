@@ -14,9 +14,8 @@ import java.util.regex.Pattern;
  * checked when settings load and tested without Minecraft.
  */
 public final class AccessoryEntries {
-    /** RPG Series jewellery and relics, and Realmbound's own accessories (Core, Miki's Adornment). */
-    public static final List<String> DEFAULTS = List.of("jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics",
-            "realmboundcore", "mikis_adornment");
+    /** RPG Series jewellery and relics. */
+    public static final List<String> DEFAULTS = List.of("jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics");
     private static final Pattern MOD_ID = Pattern.compile("[a-z0-9_.-]+");
     private static final Pattern RESOURCE_ID = Pattern.compile("[a-z0-9_.-]+:[a-z0-9_./-]+");
     private static final AccessoryEntries NONE = new AccessoryEntries(Set.of(), Set.of(), List.of());

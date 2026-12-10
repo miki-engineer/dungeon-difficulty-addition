@@ -95,8 +95,7 @@ The following is the content of that section, not the whole settings file:
   // Scales the listed relics (worn in Spell Engine's trinket slot), and the spells they hold.
   "scale_relics": true,
   // Accessories that scale: mod ids, item ids or #item tags.
-  "accessories": ["jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics",
-    "realmboundcore", "mikis_adornment"],
+  "accessories": ["jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics"],
   // Prevents duplicate accessory stat lines.
   "merge_accessory_modifiers": true,
   // Shows scaled values in tooltips.
@@ -136,8 +135,12 @@ rings is listed once:
 
 ```json
 "accessories": ["jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics",
-  "realmboundcore", "mikis_adornment", "stormcaller", "blightcaller"]
+  "stormcaller", "blightcaller"]
 ```
+
+A status effect grows through the attribute bonuses it carries as an effect. A bonus a mod
+adds in its own code keeps its base value, and so does its tooltip: Blightcaller's curses,
+such as the Wailing Skull's Enfeeble, do not grow.
 
 ## Anvil Settings
 
