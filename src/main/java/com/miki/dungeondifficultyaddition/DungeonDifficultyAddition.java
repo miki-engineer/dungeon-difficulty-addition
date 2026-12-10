@@ -33,5 +33,8 @@ public final class DungeonDifficultyAddition {
         if (OptionalModSupport.isLoaded(SPELL_ENGINE_MOD_ID)) {
             NeoForge.EVENT_BUS.addListener(ServerTickEvent.Pre.class, event -> RelicEffectScaling.reset());
         }
+        if (OptionalModSupport.isLoaded("curios")) {
+            com.miki.dungeondifficultyaddition.scaling.CuriosAttributeScaling.register();
+        }
     }
 }

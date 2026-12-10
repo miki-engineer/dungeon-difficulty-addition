@@ -28,7 +28,7 @@ class MixinConfigurationTest {
             assertEquals(35, names.size(), "Keep existing hooks and the optional Legendary Monsters active hooks");
             assertTrue(config.getAsJsonArray("mixins").asList().stream()
                     .anyMatch(entry -> entry.getAsString().equals("loot.LegendaryMonsterScalingMixin")));
-            // The level-1 rule covers every item, so it lives outside the Jewelry/Relics-gated ItemScalingMixin.
+            // The level-1 rule covers every item, so it lives outside the accessory loot hook ItemScalingMixin.
             assertTrue(config.getAsJsonArray("mixins").asList().stream()
                     .anyMatch(entry -> entry.getAsString().equals("loot.LevelBonusMixin")));
             // Mob stats, mob XP and spawners follow the same level-1 rule as equipment.

@@ -25,10 +25,10 @@ public final class AccessoryItemScaling {
     private AccessoryItemScaling() {
     }
 
+    /** In settings.json's jewelry_mods or relic_items, worn in a Curios or Accessories slot, and that family's switch on. */
     public static boolean isSupportedAccessory(ItemStack stack, AccessoryScalingConfig config) {
-        var namespace = ItemTraits.of(stack).namespace();
-        return (config.scale_jewelry && AccessoryFamilies.jewelry(namespace))
-                || (config.scale_relics && AccessoryFamilies.relics(namespace));
+        return (config.scale_jewelry && AccessoryFamilies.jewelry(stack))
+                || (config.scale_relics && AccessoryFamilies.relic(stack));
     }
 
     /** One switch per family: enabled plus scale_jewelry/scale_relics turn every live value on or off. */
@@ -353,7 +353,7 @@ public final class AccessoryItemScaling {
         if (!OptionalModSupport.isLoaded("curios")) {
             return false;
         }
-        return AccessoryFamilies.accessory(ItemTraits.of(stack).namespace());
+        return ItemTraits.of(stack).curio() && AccessoryFamilies.accessory(stack);
     }
 
     private static void ensureCuriosRoll(ItemStack stack) {

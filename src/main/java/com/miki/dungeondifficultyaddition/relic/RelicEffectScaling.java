@@ -25,24 +25,31 @@ public final class RelicEffectScaling {
     public static final String RANGE = "spell_engine:range";
     public static final String RADIUS = "spell_engine:radius";
 
-    private static final ThreadLocal<Deque<Integer>> ACTIVE_RELIC_LEVELS =
+    /** The level a running relic spell grows by, and the relic's mod, whose own status effects grow with it. */
+    private record Scope(int level, String relicNamespace) {
+        static final Scope NONE = new Scope(0, null);
+    }
+
+    private static final ThreadLocal<Deque<Scope>> ACTIVE_RELIC_SCOPES =
             ThreadLocal.withInitial(ArrayDeque::new);
 
     private RelicEffectScaling() {
     }
 
     public static void push(PlayerEntity player, RegistryEntry<Spell> spellEntry) {
-        ACTIVE_RELIC_LEVELS.get().push(relicLevel(player, spellEntry));
+        ACTIVE_RELIC_SCOPES.get().push(relicScope(player, spellEntry));
     }
 
-    public static void push(int level) {
-        ACTIVE_RELIC_LEVELS.get().push(Math.max(0, level));
+    /** For a spell shown or measured from its source item: the item's level when it is a relic. */
+    public static void push(ItemStack sourceStack) {
+        var level = scaledRelicLevel(sourceStack);
+        ACTIVE_RELIC_SCOPES.get().push(level > 0 ? new Scope(level, ItemTraits.of(sourceStack).namespace()) : Scope.NONE);
     }
 
     public static void pop() {
-        var levels = ACTIVE_RELIC_LEVELS.get();
-        if (!levels.isEmpty()) {
-            levels.pop();
+        var scopes = ACTIVE_RELIC_SCOPES.get();
+        if (!scopes.isEmpty()) {
+            scopes.pop();
         }
     }
 
@@ -52,12 +59,19 @@ public final class RelicEffectScaling {
      * leaked level never keeps scaling unrelated effects and radii.
      */
     public static void reset() {
-        ACTIVE_RELIC_LEVELS.get().clear();
+        ACTIVE_RELIC_SCOPES.get().clear();
     }
 
     public static int currentLevel() {
-        var levels = ACTIVE_RELIC_LEVELS.get();
-        return levels.isEmpty() ? 0 : levels.peek();
+        var scopes = ACTIVE_RELIC_SCOPES.get();
+        return scopes.isEmpty() ? 0 : scopes.peek().level();
+    }
+
+    /** Whether a status effect applied now grows: a relic spell is running and the effect is its relic's kind. */
+    public static boolean scalesEffect(String effectNamespace) {
+        var scopes = ACTIVE_RELIC_SCOPES.get();
+        var scope = scopes.isEmpty() ? Scope.NONE : scopes.peek();
+        return scope.level() > 0 && AccessoryFamilies.relicEffect(effectNamespace, scope.relicNamespace());
     }
 
     public static double scaledValue(String attributeId, double baseValue, int level) {
@@ -101,34 +115,40 @@ public final class RelicEffectScaling {
     }
 
     public static int level(PlayerEntity player, RegistryEntry<Spell> spellEntry) {
-        return relicLevel(player, spellEntry);
+        return relicScope(player, spellEntry).level();
     }
 
     public static int level(ItemStack stack) {
         return scaledRelicLevel(stack);
     }
 
-    private static int relicLevel(PlayerEntity player, RegistryEntry<Spell> spellEntry) {
+    private static Scope relicScope(PlayerEntity player, RegistryEntry<Spell> spellEntry) {
         if (player == null || !relicScalingEnabled()) {
-            return 0;
+            return Scope.NONE;
         }
 
         var spellId = spellEntry.getKey()
                 .map(key -> key.getValue())
                 .orElse(null);
-        if (spellId == null || !AccessoryFamilies.relics(spellId.getNamespace())) {
-            return 0;
+        if (spellId == null || !AccessoryFamilies.mayBeRelicSpell(spellId.getNamespace())) {
+            return Scope.NONE;
         }
 
         // Spell Engine merges one spell granted by several items, so no single item casts it.
         // Use the best equipped copy: the first source depended on slot order and could leave
         // damage at level 1 while the tooltip of a level 10 copy showed scaled values.
+        // Only relics count, and only for spells they grow, so a class weapon's spells never do.
         var spellIdText = spellId.toString();
-        var best = 0;
+        var best = Scope.NONE;
         for (var source : SpellContainerSource.getSpellsOf(player).sources()) {
             var container = source.container();
-            if (container != null && container.spell_ids().contains(spellIdText)) {
-                best = Math.max(best, scaledRelicLevel(source.itemStack()));
+            if (container == null || !container.spell_ids().contains(spellIdText)) {
+                continue;
+            }
+            var stack = source.itemStack();
+            var level = scaledRelicLevel(stack);
+            if (level > best.level() && AccessoryFamilies.relicSpell(stack, spellId.getNamespace())) {
+                best = new Scope(level, ItemTraits.of(stack).namespace());
             }
         }
         return best;
@@ -140,7 +160,7 @@ public final class RelicEffectScaling {
             return 0;
         }
 
-        if (!AccessoryFamilies.relics(ItemTraits.of(stack).namespace())) {
+        if (!AccessoryFamilies.relic(stack)) {
             return 0;
         }
 

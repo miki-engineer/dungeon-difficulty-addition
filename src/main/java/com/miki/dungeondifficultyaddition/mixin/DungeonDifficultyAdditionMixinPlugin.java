@@ -24,8 +24,6 @@ public final class DungeonDifficultyAdditionMixinPlugin implements IMixinConfigP
         if (mixinClassName.contains(".legendary.")) return isLoaded("legendary_monsters");
         var mixinName = mixinClassName.substring(mixinClassName.lastIndexOf('.') + 1);
         return switch (mixinName) {
-            case "ItemScalingMixin" -> isLoaded(DungeonDifficultyAddition.JEWELRY_MOD_ID)
-                    || isLoaded(DungeonDifficultyAddition.RELICS_MOD_ID);
             case "StatusEffectMixin" -> hasRelicSpellSupport();
             case "JewelryCurioItemMixin" -> isLoaded(DungeonDifficultyAddition.JEWELRY_MOD_ID)
                     && isLoaded("curios");
@@ -37,9 +35,9 @@ public final class DungeonDifficultyAdditionMixinPlugin implements IMixinConfigP
         };
     }
 
+    // Relics may come from any mod listed in relic_items, so Spell Engine alone decides.
     private static boolean hasRelicSpellSupport() {
-        return isLoaded(DungeonDifficultyAddition.RELICS_MOD_ID)
-                && isLoaded(DungeonDifficultyAddition.SPELL_ENGINE_MOD_ID);
+        return isLoaded(DungeonDifficultyAddition.SPELL_ENGINE_MOD_ID);
     }
 
     private static boolean isLoaded(String modId) {

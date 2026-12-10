@@ -51,6 +51,8 @@ public final class ModSettings {
                 throw new IllegalArgumentException("scaling.attributes contains a null modifier or operation");
             requireValidAttributePattern(modifier.attribute);
         }
+        AccessoryEntries.parse("jewelry_mods", scaling.jewelry_mods);
+        AccessoryEntries.parse("relic_items", scaling.relic_items);
         section(root, "encounters", EncounterConfig.class).validate();
         section(root, "anvil", SalvageConfig.class).validate();
     }

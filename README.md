@@ -5,7 +5,8 @@ A NeoForge mod for Minecraft 1.21.1 that expands
 
 ## What It Does
 
-- Scales Jewelry and Relics items with the local dungeon level.
+- Scales jewellery and relics with the local dungeon level: Jewelry and Relics by default,
+  and any other mod's worn accessories you list.
 - Scales damage, healing, duration, cooldown, proc chance, range, and radius.
 - Shows the scaled values directly in item tooltips.
 - Supports fixed levels for boss drops, crafted items, and other modded equipment.
@@ -40,7 +41,7 @@ Optional integrations:
 - Additional Jewelry
 - More Relics
 - Spell Engine 1.10.1 or newer
-- Curios
+- Curios (or Accessories)
 - JEI or EMI
 
 ## Installation
@@ -89,10 +90,14 @@ The following is the content of that section, not the whole settings file:
   // Gives unlevelled equipment level 1 and makes level 1 base stats for equipment
   // and mobs (bonuses from level 2). Requires enabled = true.
   "minimum_equipment_level_enabled": true,
-  // Scales Jewelry items.
+  // Scales the items in jewelry_mods.
   "scale_jewelry": true,
-  // Scales Relics items.
+  // Scales the items in relic_items, and the spells they hold.
   "scale_relics": true,
+  // Accessories that scale like jewellery: mod ids, item ids or #item tags.
+  "jewelry_mods": ["jewelry", "additional_rpg_jewelry", "realmboundcore", "mikis_adornment"],
+  // Relics: their stats scale like jewellery, and their spells grow too.
+  "relic_items": ["relics_rpgs", "more_relics"],
   // Prevents duplicate accessory stat lines.
   "merge_accessory_modifiers": true,
   // Shows scaled values in tooltips.
@@ -116,6 +121,25 @@ Cooldowns scale inversely, so higher levels reduce them instead.
 
 `scale_jewelry` and `scale_relics` turn everything for their items on or off
 together: worn stats, spell effects, cooldowns and tooltips.
+
+`jewelry_mods` and `relic_items` take three kinds of entry: a mod id (`"jewelry"`),
+an item id (`"stormcaller:storm_orb"`) or an item tag (`"#c:rings"`). Only Curios or
+Accessories items ever match (not items put in a slot by a slot tag alone), so listing
+a mod never scales its weapons, armour or materials; Dungeon Difficulty scales weapons
+and armour itself.
+
+A relic listed by item id or tag grows the spells in its own spell container, and
+the status effects of its own mod that those spells apply. A relic mod listed by its
+id also grows that mod's spells and effects wherever one of its relics casts them.
+List a class mod's relics one by one, so its class spells and weapons do not grow:
+
+```json
+"jewelry_mods": ["jewelry", "additional_rpg_jewelry", "realmboundcore", "mikis_adornment",
+  "stormcaller", "blightcaller"],
+"relic_items": ["relics_rpgs", "more_relics",
+  "stormcaller:static_lodestone", "stormcaller:storm_orb", "stormcaller:caged_ball_lightning",
+  "blightcaller:grave_candle", "blightcaller:blight_orb", "blightcaller:wailing_skull"]
+```
 
 ## Anvil Settings
 

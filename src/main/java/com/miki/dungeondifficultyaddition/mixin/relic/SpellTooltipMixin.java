@@ -3,6 +3,7 @@ package com.miki.dungeondifficultyaddition.mixin.relic;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.miki.dungeondifficultyaddition.compat.AccessoryFamilies;
+import com.miki.dungeondifficultyaddition.scaling.ItemTraits;
 import com.miki.dungeondifficultyaddition.config.AccessoryScalingConfig;
 import com.miki.dungeondifficultyaddition.relic.RelicEffectScaling;
 import com.miki.dungeondifficultyaddition.relic.TooltipNumbers;
@@ -45,7 +46,7 @@ public abstract class SpellTooltipMixin {
             @Coerce Object power,
             CallbackInfoReturnable<String> cir
     ) {
-        RelicEffectScaling.push(RelicEffectScaling.level(sourceStack));
+        RelicEffectScaling.push(sourceStack);
     }
 
     @Inject(method = "createDescription", at = @At("RETURN"), remap = false)
@@ -115,7 +116,7 @@ public abstract class SpellTooltipMixin {
             ArrayList<Text> lines,
             CallbackInfo ci
     ) {
-        RelicEffectScaling.push(RelicEffectScaling.level(sourceStack));
+        RelicEffectScaling.push(sourceStack);
     }
 
     @Inject(method = "addSpellDetails", at = @At("RETURN"), remap = false)
@@ -167,10 +168,11 @@ public abstract class SpellTooltipMixin {
         }
 
         var replacements = new HashMap<String, String>();
+        var relicNamespace = ItemTraits.of(stack).namespace();
         var spellRegistry = SpellRegistry.from(world);
         for (var spellIdString : container.spell_ids()) {
             var spellId = Identifier.tryParse(spellIdString);
-            if (spellId == null || !AccessoryFamilies.relics(spellId.getNamespace())) {
+            if (spellId == null || !AccessoryFamilies.relicSpell(stack, spellId.getNamespace())) {
                 continue;
             }
             var spell = spellRegistry.get(spellId);
@@ -181,13 +183,13 @@ public abstract class SpellTooltipMixin {
                 for (var impact : spell.impacts) {
                     if (impact != null && impact.action != null && impact.action.status_effect != null) {
                         var effect = impact.action.status_effect;
-                        dungeonDifficultyAddition$addEffectReplacements(replacements, effect.effect_id, effect.amplifier, level);
+                        dungeonDifficultyAddition$addEffectReplacements(replacements, effect.effect_id, effect.amplifier, level, relicNamespace);
                     }
                 }
             }
             if (spell.deliver != null && spell.deliver.stash_effect != null) {
                 var stash = spell.deliver.stash_effect;
-                dungeonDifficultyAddition$addEffectReplacements(replacements, stash.id, stash.amplifier, level);
+                dungeonDifficultyAddition$addEffectReplacements(replacements, stash.id, stash.amplifier, level, relicNamespace);
             }
         }
         if (replacements.isEmpty()) {
@@ -204,10 +206,11 @@ public abstract class SpellTooltipMixin {
             Map<String, String> replacements,
             String effectId,
             int amplifier,
-            int level
+            int level,
+            String relicNamespace
     ) {
         var id = effectId == null ? null : Identifier.tryParse(effectId);
-        if (id == null || !AccessoryFamilies.relics(id.getNamespace())) {
+        if (id == null || !AccessoryFamilies.relicEffect(id.getNamespace(), relicNamespace)) {
             return;
         }
         var effect = Registries.STATUS_EFFECT.get(id);

@@ -3,7 +3,6 @@ package com.miki.dungeondifficultyaddition.readiness;
 import com.miki.dungeondifficultyaddition.compat.AccessoryFamilies;
 import com.miki.dungeondifficultyaddition.compat.OptionalModSupport;
 import com.miki.dungeondifficultyaddition.scaling.AccessoryItemScaling;
-import com.miki.dungeondifficultyaddition.scaling.ItemTraits;
 import com.miki.dungeondifficultyaddition.scaling.LevelBonus;
 import net.dungeon_difficulty.logic.ItemScaling;
 import net.minecraft.entity.EquipmentSlot;
@@ -87,7 +86,7 @@ public final class EquippedLevels {
     /** Held equipment that is not armor or an accessory: weapons and tools. */
     private static boolean isHeldGear(ItemStack stack) {
         return AccessoryItemScaling.isForgeEquipment(stack) && !(stack.getItem() instanceof ArmorItem)
-                && !AccessoryFamilies.accessory(ItemTraits.of(stack).namespace());
+                && !AccessoryFamilies.accessory(stack);
     }
 
     /**

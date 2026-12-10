@@ -13,6 +13,13 @@ final class OptionalAccessoryAttributeScaling {
     private OptionalAccessoryAttributeScaling() {
     }
 
+    /** An item Accessories wears: an Accessory, one registered as such, or one carrying accessory attributes. */
+    static boolean isAccessory(net.minecraft.item.Item item) {
+        return item instanceof io.wispforest.accessories.api.Accessory
+                || io.wispforest.accessories.api.AccessoriesAPI.getAccessory(item) != null
+                || item.getComponents().contains(AccessoriesDataComponents.ATTRIBUTES);
+    }
+
     /**
      * Strips fixed/ and scale/ bonuses. A merged loot bonus keeps the original modifier ID, so
      * restore those values from the item's default component (Jewelry registers its attributes
