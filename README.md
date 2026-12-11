@@ -118,7 +118,7 @@ For example, a 20% effect at level 4 becomes 26% before randomness.
 Cooldowns scale inversely, so higher levels reduce them instead.
 
 `accessories` takes three kinds of entry: a mod id (`"jewelry"`), an item id
-(`"stormcaller:storm_orb"`) or an item tag (`"#c:rings"`). Only Curios or Accessories
+(`"examplemod:silver_ring"`) or an item tag (`"#c:rings"`). Only Curios or Accessories
 items ever match (not items put in a slot by a slot tag alone), so listing a mod never
 scales its weapons, armour or materials; Dungeon Difficulty scales weapons and armour
 itself.
@@ -135,12 +135,11 @@ rings is listed once:
 
 ```json
 "accessories": ["jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics",
-  "stormcaller", "blightcaller"]
+  "examplemod", "anothermod"]
 ```
 
 A status effect grows through the attribute bonuses it carries as an effect. A bonus a mod
-adds in its own code keeps its base value, and so does its tooltip: Blightcaller's curses,
-such as the Wailing Skull's Enfeeble, do not grow.
+adds in its own code keeps its base value, and so does its tooltip.
 
 ### For Mod Authors (2.5.1, unreleased)
 
