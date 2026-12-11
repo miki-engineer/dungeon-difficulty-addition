@@ -149,7 +149,7 @@ Your mod can opt in on its own: add your accessories to the item tag
 
 ```json
 // data/dungeon_difficulty_addition/tags/item/accessories.json
-{ "values": ["yourmod:storm_ring", "yourmod:storm_orb"] }
+{ "values": ["yourmod:silver_ring", "yourmod:moonstone_amulet"] }
 ```
 
 ## Anvil Settings
