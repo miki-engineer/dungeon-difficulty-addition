@@ -141,7 +141,7 @@ rings is listed once:
 A status effect grows through the attribute bonuses it carries as an effect. A bonus a mod
 adds in its own code keeps its base value, and so does its tooltip.
 
-### For Mod Authors (2.5.1, unreleased)
+### For Mod Authors
 
 Your mod can opt in on its own: add your accessories to the item tag
 `dungeon_difficulty_addition:accessories` and they scale in every pack, no config needed.
