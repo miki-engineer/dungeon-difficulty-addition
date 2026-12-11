@@ -95,7 +95,8 @@ The following is the content of that section, not the whole settings file:
   // Scales the listed relics (worn in Spell Engine's trinket slot), and the spells they hold.
   "scale_relics": true,
   // Accessories that scale: mod ids, item ids or #item tags.
-  "accessories": ["jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics"],
+  "accessories": ["jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics",
+    "#dungeon_difficulty_addition:accessories"],
   // Prevents duplicate accessory stat lines.
   "merge_accessory_modifiers": true,
   // Shows scaled values in tooltips.
@@ -135,12 +136,21 @@ rings is listed once:
 
 ```json
 "accessories": ["jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics",
+  "#dungeon_difficulty_addition:accessories",
   "stormcaller", "blightcaller"]
 ```
 
 A status effect grows through the attribute bonuses it carries as an effect. A bonus a mod
 adds in its own code keeps its base value, and so does its tooltip: Blightcaller's curses,
 such as the Wailing Skull's Enfeeble, do not grow.
+
+### For Mod Authors
+
+Add your rings, necklaces and relics to the item tag `dungeon_difficulty_addition:accessories`
+and they scale in every pack that keeps the default list, with no config change. Relics are
+told apart by Spell Engine's `#spell_engine:spell_trinket` tag, as above. If your mod applies an
+item's power in its own code, `com.miki.dungeondifficultyaddition.api.DdaApi` gives its level
+(`itemLevel`, `bonusLevels`) and scales a value with the pack's rules (`scaledValue`).
 
 ## Anvil Settings
 

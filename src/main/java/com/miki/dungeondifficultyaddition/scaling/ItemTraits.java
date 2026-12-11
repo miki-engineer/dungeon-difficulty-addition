@@ -14,12 +14,11 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Registry-derived facts per item. Inventory ticks and slot rendering query these for every
  * stack, so derive the ID strings once instead of on every call. Never caches stack state.
- * {@code curio}: a Curios item. {@code wearable}: a Curios or Accessories item. {@code curiosWrapper}: an item whose
- * Curios modifiers the jewellery or relic mixin already scales, so the Curios event must not scale them again.
+ * {@code curio}: a Curios item. {@code wearable}: a Curios or Accessories item.
  */
 public record ItemTraits(String id, String namespace, boolean builtInExcluded,
                          boolean spellContainerName, boolean magicWeaponName,
-                         boolean curio, boolean wearable, boolean curiosWrapper) {
+                         boolean curio, boolean wearable) {
     private static final Set<String> BUILT_IN_EXCLUSIONS = Set.of(
             "jewelry:ruby",
             "jewelry:topaz",
@@ -30,10 +29,6 @@ public record ItemTraits(String id, String namespace, boolean builtInExcluded,
             "jewelry:jewelers_kit",
             "jewelry:gem_vein",
             "jewelry:deepslate_gem_vein"
-    );
-    private static final Set<String> CURIOS_WRAPPERS = Set.of(
-            "net.jewelry.neoforge.compat.curios.JewelryCurioItem",
-            "net.relics_rpgs.neoforge.compat.curios.RelicCurioItem"
     );
     private static final Map<Item, ItemTraits> CACHE = new ConcurrentHashMap<>();
 
@@ -66,20 +61,12 @@ public record ItemTraits(String id, String namespace, boolean builtInExcluded,
                         || path.contains("grimoire")
                         || path.contains("tome"),
                 curio,
-                curio || accessory(item),
-                curiosWrapper(item)
+                curio || accessory(item)
         );
     }
 
     // Item classes and capability providers are fixed once mods load, so both are safe to cache per item.
     private static boolean accessory(Item item) {
         return OptionalModSupport.isLoaded("accessories") && OptionalAccessoryAttributeScaling.isAccessory(item);
-    }
-
-    private static boolean curiosWrapper(Item item) {
-        for (Class<?> type = item.getClass(); type != null && type != Item.class; type = type.getSuperclass()) {
-            if (CURIOS_WRAPPERS.contains(type.getName())) return true;
-        }
-        return false;
     }
 }

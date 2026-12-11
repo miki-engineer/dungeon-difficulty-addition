@@ -27,8 +27,10 @@ public final class AccessoryItemScaling {
 
     /** In settings.json's accessories, a Curios or Accessories item, and its family's switch on (relics: the trinket slot). */
     public static boolean isSupportedAccessory(ItemStack stack, AccessoryScalingConfig config) {
-        return (config.scale_jewelry && AccessoryFamilies.jewelry(stack))
-                || (config.scale_relics && AccessoryFamilies.relic(stack));
+        // Checked for every inventory stack each tick: classify once, then read the switch.
+        var family = AccessoryFamilies.family(stack);
+        return family == AccessoryFamilies.Family.JEWELRY ? config.scale_jewelry
+                : family == AccessoryFamilies.Family.RELIC && config.scale_relics;
     }
 
     /** One switch per family: enabled plus scale_jewelry/scale_relics turn every live value on or off. */

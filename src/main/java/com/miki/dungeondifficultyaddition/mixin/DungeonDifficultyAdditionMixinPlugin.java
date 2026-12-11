@@ -25,10 +25,6 @@ public final class DungeonDifficultyAdditionMixinPlugin implements IMixinConfigP
         var mixinName = mixinClassName.substring(mixinClassName.lastIndexOf('.') + 1);
         return switch (mixinName) {
             case "StatusEffectMixin" -> hasRelicSpellSupport();
-            case "JewelryCurioItemMixin" -> isLoaded(DungeonDifficultyAddition.JEWELRY_MOD_ID)
-                    && isLoaded("curios");
-            case "RelicCurioItemMixin" -> isLoaded(DungeonDifficultyAddition.RELICS_MOD_ID)
-                    && isLoaded("curios");
             case "JeiRecipeSlotMixin" -> isLoaded("jei");
             case "EmiRecipeSlotMixin" -> isLoaded("emi");
             default -> !mixinName.startsWith("Spell") || hasRelicSpellSupport();

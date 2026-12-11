@@ -10,9 +10,11 @@ import top.theillusivec4.curios.api.SlotAttribute;
 import top.theillusivec4.curios.api.event.CurioAttributeModifierEvent;
 
 /**
- * Loaded only when Curios is installed. Scales the Curios stats of listed accessories that the jewellery and
- * relic mixins do not reach (their own ICurioItem classes: Miki's Adornment, Storm Caller, Blightcaller), with
- * the same values and roll as those mixins. Curios fires this for the stats it applies and for its tooltip.
+ * Loaded only when Curios is installed. The one place every listed accessory's Curios stats scale: Jewelry and
+ * Relics RPG as well as mods with their own ICurioItem classes (Miki's Adornment, Storm Caller, Blightcaller).
+ * Curios asks the item for its modifiers and then fires this event for every curio, both for the stats it applies
+ * and for its tooltip, and the RPG Series mods read their curio stats only through Curios, so no item class needs
+ * its own hook.
  */
 public final class CuriosAttributeScaling {
     private CuriosAttributeScaling() {
@@ -25,7 +27,7 @@ public final class CuriosAttributeScaling {
     private static void scale(CurioAttributeModifierEvent event) {
         var stack = event.getItemStack();
         var level = ItemScaling.getScaleFactor(stack);
-        if (level <= 0 || ItemTraits.of(stack).curiosWrapper() || !AccessoryItemScaling.isScalingEnabled(stack)) {
+        if (level <= 0 || !AccessoryItemScaling.isScalingEnabled(stack)) {
             return;
         }
 

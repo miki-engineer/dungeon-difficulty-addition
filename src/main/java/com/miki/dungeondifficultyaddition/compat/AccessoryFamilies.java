@@ -22,25 +22,39 @@ public final class AccessoryFamilies {
     public static final String SPELL_TRINKETS = "spell_engine:spell_trinket";
     private static final Map<String, TagKey<Item>> TAGS = new ConcurrentHashMap<>();
 
+    /** Relics scale their stats and the spells they hold; jewellery scales its stats. */
+    public enum Family { JEWELRY, RELIC }
+
     private AccessoryFamilies() {}
 
-    public static boolean accessory(ItemStack stack) {
+    /**
+     * The item's family, or null when it is not a listed accessory. Asked for every inventory stack each tick, so the
+     * cached wearable check runs first and the list and tags are read once per call.
+     */
+    public static Family family(ItemStack stack) {
         if (stack == null || stack.isEmpty()) {
-            return false;
+            return null;
         }
         var traits = ItemTraits.of(stack);
-        return traits.wearable() && AccessoryScalingConfig.get().accessoryEntries()
-                .matches(traits.namespace(), traits.id(), tag -> stack.isIn(tag(tag)));
+        if (!traits.wearable() || !AccessoryScalingConfig.get().accessoryEntries()
+                .matches(traits.namespace(), traits.id(), tag -> stack.isIn(tag(tag)))) {
+            return null;
+        }
+        return stack.isIn(tag(SPELL_TRINKETS)) ? Family.RELIC : Family.JEWELRY;
+    }
+
+    public static boolean accessory(ItemStack stack) {
+        return family(stack) != null;
     }
 
     /** A listed accessory worn in the trinket slot: its stats scale and the spells it holds grow. */
     public static boolean relic(ItemStack stack) {
-        return accessory(stack) && stack.isIn(tag(SPELL_TRINKETS));
+        return family(stack) == Family.RELIC;
     }
 
     /** A listed accessory that is not a relic: its stats scale. */
     public static boolean jewelry(ItemStack stack) {
-        return accessory(stack) && !stack.isIn(tag(SPELL_TRINKETS));
+        return family(stack) == Family.JEWELRY;
     }
 
     /**
