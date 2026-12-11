@@ -12,14 +12,18 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Which items are accessories (settings.json's {@code accessories}) and which of them are relics. Only wearable items
- * match (Curios or Accessories items), so a listed mod's weapons, armour, materials and slot-tag-only items such as a
- * feather never do. A relic is a listed accessory in Spell Engine's trinket slot tag, as every Relics RPG and More
- * Relics item is; rings, necklaces and the rest are jewellery. Membership holds whether or not a scale switch is on.
+ * Which items are accessories and which of them are relics. An accessory is listed by the pack (settings.json's
+ * {@code accessories}) or tagged by its own mod ({@link #MOD_TAG}, recognised in every pack, whatever its config).
+ * Only wearable items match (Curios or Accessories items), so a listed mod's weapons, armour, materials and
+ * slot-tag-only items such as a feather never do. A relic is an accessory in Spell Engine's trinket slot tag, as every
+ * Relics RPG and More Relics item is; rings, necklaces and the rest are jewellery. Membership holds whether or not a
+ * scale switch is on.
  */
 public final class AccessoryFamilies {
     /** Spell Engine's trinket slot: relics, as opposed to its spell rings and necklaces. */
     public static final String SPELL_TRINKETS = "spell_engine:spell_trinket";
+    /** Other mods' opt-in: items they add to this tag scale in every pack, with no config entry. Shipped empty. */
+    public static final String MOD_TAG = "dungeon_difficulty_addition:accessories";
     private static final Map<String, TagKey<Item>> TAGS = new ConcurrentHashMap<>();
 
     /** Relics scale their stats and the spells they hold; jewellery scales its stats. */
@@ -36,7 +40,10 @@ public final class AccessoryFamilies {
             return null;
         }
         var traits = ItemTraits.of(stack);
-        if (!traits.wearable() || !AccessoryScalingConfig.get().accessoryEntries()
+        if (!traits.wearable()) {
+            return null;
+        }
+        if (!stack.isIn(tag(MOD_TAG)) && !AccessoryScalingConfig.get().accessoryEntries()
                 .matches(traits.namespace(), traits.id(), tag -> stack.isIn(tag(tag)))) {
             return null;
         }

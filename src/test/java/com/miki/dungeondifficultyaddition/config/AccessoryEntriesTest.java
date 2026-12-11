@@ -23,10 +23,8 @@ class AccessoryEntriesTest {
             assertFalse(entries.matches(mod, mod + ":any_item", NO_TAGS), mod);
         // An unrelated mod named "relics" is not one of them.
         assertFalse(entries.namesMod("relics"));
-        // Other mods opt in by tagging their items; nothing else in the tag list.
-        assertEquals(List.of("dungeon_difficulty_addition:accessories"), entries.tags());
-        assertTrue(entries.matches("stormcaller", "stormcaller:storm_ring",
-                tag -> tag.equals("dungeon_difficulty_addition:accessories")));
+        // The defaults are mods only: a mod's own opt-in tag is recognised outside this list.
+        assertTrue(entries.tags().isEmpty());
     }
 
     @Test void entriesAreModsItemsOrTags() {

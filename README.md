@@ -95,8 +95,7 @@ The following is the content of that section, not the whole settings file:
   // Scales the listed relics (worn in Spell Engine's trinket slot), and the spells they hold.
   "scale_relics": true,
   // Accessories that scale: mod ids, item ids or #item tags.
-  "accessories": ["jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics",
-    "#dungeon_difficulty_addition:accessories"],
+  "accessories": ["jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics"],
   // Prevents duplicate accessory stat lines.
   "merge_accessory_modifiers": true,
   // Shows scaled values in tooltips.
@@ -136,7 +135,6 @@ rings is listed once:
 
 ```json
 "accessories": ["jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics",
-  "#dungeon_difficulty_addition:accessories",
   "stormcaller", "blightcaller"]
 ```
 
@@ -147,8 +145,16 @@ such as the Wailing Skull's Enfeeble, do not grow.
 ### For Mod Authors
 
 Add your rings, necklaces and relics to the item tag `dungeon_difficulty_addition:accessories`
-and they scale in every pack that keeps the default list, with no config change. Relics are
-told apart by Spell Engine's `#spell_engine:spell_trinket` tag, as above. If your mod applies an
+and they scale in every pack, with no config change: Dungeon Difficulty Addition always reads
+this tag, whatever the pack's `accessories` list says. It is a plain data file in your mod, so
+your mod does not need Dungeon Difficulty Addition installed:
+
+```json
+// data/dungeon_difficulty_addition/tags/item/accessories.json
+{ "values": ["yourmod:storm_ring", "yourmod:storm_orb"] }
+```
+
+Relics are told apart by Spell Engine's `#spell_engine:spell_trinket` tag, as above. If your mod applies an
 item's power in its own code, `com.miki.dungeondifficultyaddition.api.DdaApi` gives its level
 (`itemLevel`, `bonusLevels`) and scales a value with the pack's rules (`scaledValue`).
 

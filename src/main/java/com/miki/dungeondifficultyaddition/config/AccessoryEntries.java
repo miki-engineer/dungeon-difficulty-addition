@@ -14,11 +14,11 @@ import java.util.regex.Pattern;
  * checked when settings load and tested without Minecraft.
  */
 public final class AccessoryEntries {
-    /** Item tag other mods add their accessories to, so they scale without the pack listing them. Shipped empty. */
-    public static final String MOD_TAG = "#dungeon_difficulty_addition:accessories";
-    /** RPG Series jewellery and relics, plus whatever other mods put in {@link #MOD_TAG}. */
-    public static final List<String> DEFAULTS =
-            List.of("jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics", MOD_TAG);
+    /**
+     * RPG Series jewellery and relics. Packs add other mods here by hand; mods that tag their own items with
+     * {@code dungeon_difficulty_addition:accessories} need no entry (see AccessoryFamilies).
+     */
+    public static final List<String> DEFAULTS = List.of("jewelry", "additional_rpg_jewelry", "relics_rpgs", "more_relics");
     private static final Pattern MOD_ID = Pattern.compile("[a-z0-9_.-]+");
     private static final Pattern RESOURCE_ID = Pattern.compile("[a-z0-9_.-]+:[a-z0-9_./-]+");
     private static final AccessoryEntries NONE = new AccessoryEntries(Set.of(), Set.of(), List.of());
