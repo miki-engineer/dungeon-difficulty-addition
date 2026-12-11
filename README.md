@@ -142,6 +142,16 @@ A status effect grows through the attribute bonuses it carries as an effect. A b
 adds in its own code keeps its base value, and so does its tooltip: Blightcaller's curses,
 such as the Wailing Skull's Enfeeble, do not grow.
 
+### For Mod Authors (2.5.1, unreleased)
+
+Your mod can opt in on its own: add your accessories to the item tag
+`dungeon_difficulty_addition:accessories` and they scale in every pack, no config needed.
+
+```json
+// data/dungeon_difficulty_addition/tags/item/accessories.json
+{ "values": ["yourmod:storm_ring", "yourmod:storm_orb"] }
+```
+
 ## Anvil Settings
 
 The `anvil` section in `settings.json` controls salvaging and ascension upgrades:
