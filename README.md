@@ -142,22 +142,6 @@ A status effect grows through the attribute bonuses it carries as an effect. A b
 adds in its own code keeps its base value, and so does its tooltip: Blightcaller's curses,
 such as the Wailing Skull's Enfeeble, do not grow.
 
-### For Mod Authors
-
-Add your rings, necklaces and relics to the item tag `dungeon_difficulty_addition:accessories`
-and they scale in every pack, with no config change: Dungeon Difficulty Addition always reads
-this tag, whatever the pack's `accessories` list says. It is a plain data file in your mod, so
-your mod does not need Dungeon Difficulty Addition installed:
-
-```json
-// data/dungeon_difficulty_addition/tags/item/accessories.json
-{ "values": ["yourmod:storm_ring", "yourmod:storm_orb"] }
-```
-
-Relics are told apart by Spell Engine's `#spell_engine:spell_trinket` tag, as above. If your mod applies an
-item's power in its own code, `com.miki.dungeondifficultyaddition.api.DdaApi` gives its level
-(`itemLevel`, `bonusLevels`) and scales a value with the pack's rules (`scaledValue`).
-
 ## Anvil Settings
 
 The `anvil` section in `settings.json` controls salvaging and ascension upgrades:
