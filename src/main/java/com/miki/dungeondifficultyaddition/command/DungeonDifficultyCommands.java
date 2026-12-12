@@ -55,10 +55,10 @@ public final class DungeonDifficultyCommands {
         if (!player.giveItemStack(stack)) {
             player.dropItem(stack, false);
         }
-        var fixedLevelApplied = appliedLevel != level;
+        var raisedToFixedLevel = appliedLevel != level;
         source.sendFeedback(() -> Text.literal("Gave " + player.getName().getString()
                         + " " + itemName + " at level " + appliedLevel + "."
-                        + (fixedLevelApplied ? " The configured fixed level overrode the requested level." : "")),
+                        + (raisedToFixedLevel ? " Its configured fixed level is a minimum, so the requested level was raised to it." : "")),
                 true);
         return 1;
     }

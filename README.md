@@ -9,7 +9,7 @@ A NeoForge mod for Minecraft 1.21.1 that expands
   and any other mod's worn accessories you list. Relics are found by themselves.
 - Scales damage, healing, duration, cooldown, proc chance, range, and radius.
 - Shows the scaled values directly in item tooltips.
-- Supports fixed levels for boss drops, crafted items, and other modded equipment.
+- Supports fixed minimum levels for boss drops, crafted items, and other modded equipment.
 - Supports JEI and EMI recipe-output previews.
 - Optionally applies dungeon damage penalties based on your gear score, shown in the inventory.
 - Salvage leveled equipment on vanilla anvils and upgrade equipment with Ascension Gems.
@@ -74,9 +74,9 @@ Example:
 /dda give @s minecraft:diamond_sword 5
 ```
 
-Items configured in `fixed_item_levels.json` always use their configured fixed
-level, even when the command requests a different level. Items that cannot be
-scaled, such as blocks, are refused.
+Items configured in `fixed_item_levels.json` never go below their fixed level:
+a lower requested level is raised to it, a higher one is kept. Items that cannot
+be scaled, such as blocks, are refused.
 
 ## Accessory Settings
 
@@ -181,7 +181,7 @@ are independent: gold defaults to level 3, diamond to level 5, and netherite has
 
 Upgrades advance exactly one level: level 3 equipment needs a level 4 gem.
 Each upgrade consumes one gem and, by default, 5 XP levels. Fixed-level equipment upgrades
-from its fixed level, and the upgraded level is kept even though the fixed rule still matches.
+from its current level, and the upgraded level is kept even though the fixed rule still matches.
 Sneak-right-click with an empty hand to retrieve placed equipment before salvaging finishes.
 A **Salvage Hopper** (crafted like a hopper, with a trapped chest instead of a chest) on top of the anvil places leveled
 equipment for you, one item at a time: the next item waits until the current one is salvaged or
@@ -193,7 +193,7 @@ Hold Shift for gem and hammer usage details.
 
 ## Fixed Item Levels
 
-Use `fixed_item_levels.json` to force specific items to a chosen level:
+Use `fixed_item_levels.json` to give specific items a minimum level:
 
 ```jsonc
 {
@@ -216,8 +216,10 @@ Any positive whole-number level is supported.
 Exact item IDs and Java regular expressions can be used. If several rules match,
 the highest level wins.
 
-Fixed levels work on loot, boss drops, crafted items, commands, ground items,
-and items already held in an inventory.
+A fixed level is a minimum. An item below it (crafted, found in a lower place,
+given by command) is raised to it; an item found or given above it keeps its
+higher level. This works on loot, boss drops, crafted items, commands, ground
+items, and items already held in an inventory.
 
 ## Encounter Settings
 

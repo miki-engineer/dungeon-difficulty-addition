@@ -4,13 +4,17 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class AnvilLevelPolicyTest {
-    @Test void onlyEarnedLevelsOverrideFixedLevels() {
+    @Test void fixedLevelsAreFloors() {
         assertEquals(3, AnvilLevelPolicy.enforcedLevel(3, 0));
         assertEquals(4, AnvilLevelPolicy.enforcedLevel(3, 4));
         assertTrue(AnvilLevelPolicy.canAdvance(3, 4, 3, 0));
         assertTrue(AnvilLevelPolicy.canAdvance(4, 5, 3, 4));
-        assertFalse(AnvilLevelPolicy.canAdvance(7, 8, 3, 0));
-        assertFalse(AnvilLevelPolicy.canAdvance(7, 8, 3, 4));
+        // Loot found above its fixed level upgrades from the level it has.
+        assertTrue(AnvilLevelPolicy.canAdvance(7, 8, 3, 0));
+        assertTrue(AnvilLevelPolicy.canAdvance(7, 8, 3, 4));
+        // Below the floor it is raised first, not upgraded.
+        assertFalse(AnvilLevelPolicy.canAdvance(2, 3, 3, 0));
+        assertFalse(AnvilLevelPolicy.canAdvance(3, 4, 3, 5));
         assertFalse(AnvilLevelPolicy.canAdvance(3, 5, 3, 0));
     }
     @Test void configChangesRespectEarnedProgressAndNewBaseline() {

@@ -68,8 +68,9 @@ public final class AccessoryItemScaling {
             return 0;
         }
 
+        // A fixed level is a floor: a lower requested level is raised to it, a higher one is kept.
         var fixedLevel = config.fixedLevel(stack);
-        if (fixedLevel > 0) {
+        if (fixedLevel >= requestedLevel) {
             if (!applyLevel(stack, fixedLevel)) {
                 return 0;
             }
@@ -152,8 +153,9 @@ public final class AccessoryItemScaling {
             return;
         }
 
-        var level = AnvilLevelPolicy.enforcedLevel(fixedLevel, anvilLevel);
-        if (level <= 0) {
+        // The fixed level, or a higher level earned at the anvil, is a floor.
+        var floor = AnvilLevelPolicy.enforcedLevel(fixedLevel, anvilLevel);
+        if (floor <= 0) {
             // A floor, not a fixed override: preserve dungeon/manual levels and
             // do not reroll attributes on subsequent inventory ticks.
             if (needsMinimumLevel(stack)) {
@@ -161,10 +163,16 @@ public final class AccessoryItemScaling {
             }
             return;
         }
+        int current = ItemScaling.getScaleFactor(stack);
+        // Levels at or above the floor that this rule did not set (loot from a higher place, a command) stay as rolled.
+        if (current >= floor && ItemLevelData.fixedLevelMarker(stack) != current) {
+            return;
+        }
+        var level = Math.max(floor, current);
         // Penalties are never scaled at this revision, so a negative modifier here comes from a
         // configured rule and is current: re-rolling it would repeat on every inventory tick.
         if (ItemLevelData.fixedLevelMarker(stack) == level
-                && ItemScaling.getScaleFactor(stack) == level
+                && current == level
                 && ItemLevelData.fixedRevisionMarker(stack) == ItemLevelData.FIXED_REVISION) {
             return;
         }
